@@ -25,7 +25,7 @@ Ollama のモデル名はコマンドの既定値と合わせています。
 
 ```
 ollama create my-checker -f Modelfiles/Modelfile.checker
-ollama create my-summarizer -f Modelfiles/Modelfile.summerizer
+ollama create my-summarizer -f Modelfiles/Modelfile.summarizer
 ollama create my-novelist -f Modelfiles/Modelfile.novelist
 ```
 

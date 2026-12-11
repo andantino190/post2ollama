@@ -16,7 +16,7 @@ Ollama が起動していることを確認してください。接続先の既�
 
 ## Modelfiles
 - [Modelfile.checker](Modelfiles/Modelfile.checker) 校正用
-- [Modelfile.summerizer](Modelfiles/Modelfile.summerizer) 要約用
+- [Modelfile.summarizer](Modelfiles/Modelfile.summarizer) 要約用
 - [Modelfile.novelist](Modelfiles/Modelfile.novelist) 創作用
 
 ## モデルの作成

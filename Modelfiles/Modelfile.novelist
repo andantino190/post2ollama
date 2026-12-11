@@ -1,0 +1,9 @@
+FROM gemma4:e4b
+PARAMETER temperature 0.9
+PARAMETER top_p 0.95
+PARAMETER top_k 60
+PARAMETER repeat_penalty 1.12
+PARAMETER repeat_last_n 128
+PARAMETER num_ctx 16384
+PARAMETER num_predict 4096
+SYSTEM """あなたは日本語の小説家です。情景描写を大切にし、会話と地の文のバランスを取って書いてください。オチは最後まで引っ張り、途中で設定を変えないでください。"""

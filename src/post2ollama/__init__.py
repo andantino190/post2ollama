@@ -94,10 +94,14 @@ def _process_files(args: argparse.Namespace, suffix: str) -> None:
         _write_text(output_file, result)
         print(f"done: {file.name} -> {output_file}")
 
+def _en2ja(args: argparse.Namespace) -> None:
+    _process_files(args, "en2ja")
+
+def _ja2en(args: argparse.Namespace) -> None:
+    _process_files(args, "ja2en")
 
 def _check(args: argparse.Namespace) -> None:
     _process_files(args, "check")
-
 
 def _summarize(args: argparse.Namespace) -> None:
     _process_files(args, "summary")
@@ -154,6 +158,16 @@ def build_parser() -> argparse.ArgumentParser:
         description="Process writing files with models served by Ollama.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
+
+    en2ja_parser = commands.add_parser("en2ja", help="Translate English to Japanese")
+    _add_api_options(en2ja_parser, "my-en2ja")
+    _add_file_options(en2ja_parser)
+    en2ja_parser.set_defaults(handler=_en2ja)
+
+    ja2en_parser = commands.add_parser("ja2en", help="Translate Japanese to English")
+    _add_api_options(ja2en_parser, "my-ja2en")
+    _add_file_options(ja2en_parser)
+    ja2en_parser.set_defaults(handler=_ja2en)
 
     check_parser = commands.add_parser("check", help="Proofread input files")
     _add_api_options(check_parser, "my-checker")

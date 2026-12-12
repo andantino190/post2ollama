@@ -18,6 +18,8 @@ Ollama が起動していることを確認してください。接続先の既�
 - [Modelfile.checker](Modelfiles/Modelfile.checker) 校正用
 - [Modelfile.summarizer](Modelfiles/Modelfile.summarizer) 要約用
 - [Modelfile.novelist](Modelfiles/Modelfile.novelist) 創作用
+- [Modelfile.en2ja](Modelfiles/Modelfile.en2ja) 英日翻訳用
+- [Modelfile.ja2en](Modelfiles/Modelfile.ja2en) 日英翻訳用
 
 ## モデルの作成
 
@@ -27,6 +29,8 @@ Ollama のモデル名はコマンドの既定値と合わせています。
 ollama create my-checker -f Modelfiles/Modelfile.checker
 ollama create my-summarizer -f Modelfiles/Modelfile.summarizer
 ollama create my-novelist -f Modelfiles/Modelfile.novelist
+ollama create my-en2ja -f Modelfiles/Modelfile.en2ja
+ollama create my-ja2en -f Modelfiles/Modelfile.ja2en
 ```
 
 ## 使い方
@@ -40,6 +44,12 @@ uv run post2ollama check
 
 # 要約: input/<name>_summary.md を output/ に作成
 uv run post2ollama summarize
+
+# 英日翻訳: input/<name>_en2ja.md を output/ に作成
+uv run post2ollama en2ja
+
+# 日英翻訳: input/<name>_ja2en.md を output/ に作成
+uv run post2ollama ja2en
 
 # 入力ディレクトリのファイルに加えて、指定ファイルも校正
 uv run post2ollama check --input-dir drafts --input-file chapter.md

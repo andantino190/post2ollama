@@ -1,7 +1,7 @@
 [project]
 name = "post2ollama"
 version = "0.1.0"
-description = "Proofread, summarize, and write text with Ollama"
+description = "Proofread, summarize, translate and write text with Ollama"
 readme = "README.md"
 authors = [
     { name = "andantino190", email = "andantino190@gmail.com" }

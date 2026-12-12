@@ -94,14 +94,18 @@ def _process_files(args: argparse.Namespace, suffix: str) -> None:
         _write_text(output_file, result)
         print(f"done: {file.name} -> {output_file}")
 
+
 def _en2ja(args: argparse.Namespace) -> None:
     _process_files(args, "en2ja")
+
 
 def _ja2en(args: argparse.Namespace) -> None:
     _process_files(args, "ja2en")
 
+
 def _check(args: argparse.Namespace) -> None:
     _process_files(args, "check")
+
 
 def _summarize(args: argparse.Namespace) -> None:
     _process_files(args, "summary")

@@ -3,6 +3,8 @@ name = "post2ollama"
 version = "0.1.0"
 description = "Proofread, summarize, translate and write text with Ollama"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "andantino190", email = "andantino190@gmail.com" }
 ]

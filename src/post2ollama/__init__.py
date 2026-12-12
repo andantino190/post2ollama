@@ -1,5 +1,6 @@
 import argparse
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence
 
@@ -85,12 +86,16 @@ def _input_files(args: argparse.Namespace) -> list[Path]:
     return files
 
 
+def _timestamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
 def _process_files(args: argparse.Namespace, suffix: str) -> None:
     files = _input_files(args)
     _prepare_output_dir(args.output_dir)
     for file in files:
         result = ask(args.model, _read_text(file), args.api_url)
-        output_file = args.output_dir / f"{file.stem}_{suffix}.md"
+        output_file = args.output_dir / f"{file.stem}_{_timestamp()}_{suffix}.md"
         _write_text(output_file, result)
         print(f"done: {file.name} -> {output_file}")
 
@@ -120,7 +125,7 @@ def _write(args: argparse.Namespace) -> None:
 
     _prepare_output_dir(args.output_dir)
     for index, prompt in enumerate(prompts):
-        output_file = args.output_dir / f"{index:03d}_write.md"
+        output_file = args.output_dir / f"{index:03d}_{_timestamp()}_write.md"
         _write_text(output_file, ask(args.model, prompt, args.api_url))
         print(f"done: {output_file}")
 
